@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Qaraqalpaq Tili Quiz Test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- 1. HOME SCREEN -->
+    <main id="home-screen" class="screen active">
+      <header class="header-hero">
+        <div class="hero-badge">QR Milliy Sertifikat & Attestaciya</div>
+        <h1 class="hero-title">Qaraqalpaq Tili hám Ádebiyatı</h1>
+        <p class="hero-subtitle">Attestaciya hám sertifikatqa tayarlıq testleri</p>
+      </header>
+
+      <!-- Rejim Tanlaw -->
+      <section>
+        <h2 class="section-title">⚡ Test Rejimin Saylań:</h2>
+        <div class="mode-selector">
+          <button id="mode-practice-btn" class="mode-btn active" type="button">
+            <span class="mode-icon">💡</span>
+            <span class="mode-name">Mashq rejimi</span>
+            <span class="mode-desc">Durıs juwap hám fakt dárhal kórinedi</span>
+          </button>
+          <button id="mode-exam-btn" class="mode-btn" type="button">
+            <span class="mode-icon">⏱️</span>
+            <span class="mode-name">Imtixan rejimi</span>
+            <span class="mode-desc">60 minut waqıt, sońında tolıq nátiyje</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Variant Kartochkalari -->
+      <section>
+        <h2 class="section-title">📚 Varianttı Saylań:</h2>
+        <div class="variant-list">
+
+          <!-- 1-Variant -->
+          <article id="card-variant-1" class="variant-card">
+            <div class="variant-header">
+              <span class="variant-badge">1-PDF Fayl</span>
+              <span class="variant-count">50 soraw</span>
+            </div>
+            <h3 class="variant-card-title">1-Variant: Qaraqalpaq tili (mámleketlik til)</h3>
+            <p class="variant-card-desc">
+              Tariyx tekst tahlili (1-6), Úsh árman tekst tahlili (7-12), Fonetika, Morfologiya, Sintaksis (13-35) hám Pedagogika (36-50).
+            </p>
+            <div class="variant-card-footer">
+              <span class="start-btn-label">Baslaw &rarr;</span>
+            </div>
+          </article>
+
+          <!-- 2-Variant -->
+          <article id="card-variant-2" class="variant-card">
+            <div class="variant-header">
+              <span class="variant-badge">2-PDF Fayl</span>
+              <span class="variant-count">50 soraw</span>
+            </div>
+            <h3 class="variant-card-title">2-Variant: Qaraqalpaq tili hám Ádebiyatı</h3>
+            <p class="variant-card-desc">
+              Rider tekst tahlili (1-5), Grammatika (6-20), Suw tekst tahlili (21-25), Ádebiyat (26-35) hám Pedagogika (36-50).
+            </p>
+            <div class="variant-card-footer">
+              <span class="start-btn-label">Baslaw &rarr;</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Aldıńǵı Nátiyjeler -->
+      <section id="last-results-container" class="last-results-card" style="display:none;">
+        <div class="last-results-header">📊 Siziń Statistikasıńız</div>
+        <div class="last-stats-row">
+          <div class="stat-item">
+            <div id="stat-total-tests" class="num">0</div>
+            <div class="label">Tapsırılǵan</div>
+          </div>
+          <div class="stat-item">
+            <div id="stat-best-score" class="num">0%</div>
+            <div class="label">Eń joqarı</div>
+          </div>
+          <div class="stat-item">
+            <div id="stat-avg-score" class="num">0%</div>
+            <div class="label">Ortasha</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 2. QUIZ SCREEN -->
+    <main id="quiz-screen" class="screen">
+      <!-- Top Bar -->
+      <div class="quiz-topbar">
+        <button class="icon-btn" onclick="goToHome()" title="Bas betke">&larr;</button>
+        <div class="quiz-header-info">
+          <div id="topbar-title" class="quiz-variant-name">1-Variant</div>
+          <span id="topbar-mode" class="quiz-mode-pill">💡 Mashq</span>
+        </div>
+        <div id="topbar-timer" class="timer-box" style="display:none;">60:00</div>
+        <button class="icon-btn" onclick="openGridModal()" title="Sorawlar dizimi">🔢</button>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-container">
+        <div class="progress-info">
+          <span>Soraw rawajlanıwı</span>
+          <span id="progress-text">1 / 50</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Matn o'qish tugmasi (faqat matnli savollar uchun) -->
+      <div id="passage-trigger" class="passage-trigger-btn" style="display:none;" onclick="openPassageModal()">
+        <span id="passage-trigger-title">📖 Tekstti oqıw</span>
+        <span>Kóriw &rarr;</span>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card">
+        <div id="q-num-badge" class="question-num-tag">1-soraw:</div>
+        <div id="q-text" class="question-text">Soraw teksti bul jerde kórinedi...</div>
+      </div>
+
+      <!-- Options -->
+      <div id="options-container" class="options-list">
+        <!-- Generated Dynamically -->
+      </div>
+
+      <!-- Explanation Card (Practice Mode) -->
+      <div id="explanation-card" class="explanation-card" style="display:none;">
+        <div class="explanation-header">
+          <span id="exp-status-icon">💡</span>
+          <span id="exp-correct-key">C</span>
+        </div>
+        <div id="exp-content" class="explanation-text">
+          Túsindirme bul jerde boladı.
+        </div>
+      </div>
+
+      <!-- Navigation Bar -->
+      <div class="quiz-nav-bar">
+        <button id="btn-prev" class="nav-btn btn-secondary" onclick="prevQuestion()">&larr; Aldınǵı</button>
+        <button id="btn-next" class="nav-btn btn-primary" onclick="nextQuestion()">Keyingi &rarr;</button>
+        <button id="btn-finish-quiz" class="nav-btn btn-finish" style="display:none;" onclick="finishQuiz()">Juwmaqlaw 🏁</button>
+      </div>
+    </main>
+
+    <!-- 3. RESULTS SCREEN -->
+    <main id="results-screen" class="screen">
+      <div class="result-card">
+        <div id="res-score-circle" class="score-circle">
+          <div class="score-circle-inner">
+            <span id="res-score-num" class="score-number">45/50</span>
+            <span id="res-score-pct" class="score-percent">90%</span>
+          </div>
+        </div>
+        <div id="res-badge" class="result-badge badge-excellent">A'lo nátiyje! 🏆</div>
+        <h2 id="res-title" class="result-title">Qutlıqlaymız!</h2>
+        <p id="res-desc" class="result-desc">Siz testti tabıslı juwmaqladıńız.</p>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-box stat-correct">
+          <div id="res-correct-count" class="stat-val">45</div>
+          <div class="stat-lbl">Durıs</div>
+        </div>
+        <div class="stat-box stat-wrong">
+          <div id="res-wrong-count" class="stat-val">3</div>
+          <div class="stat-lbl">Qáte</div>
+        </div>
+        <div class="stat-box stat-skipped">
+          <div id="res-skipped-count" class="stat-val">2</div>
+          <div class="stat-lbl">Belgilenbegen</div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="result-actions">
+        <button class="nav-btn btn-primary" onclick="restartCurrentQuiz()">🔄 Qaytadan baslaw</button>
+        <button class="nav-btn btn-secondary" onclick="goToHome()">🏠 Bas betke qaytıw</button>
+      </div>
+
+      <!-- Review Section -->
+      <div class="review-header">
+        <span>Sorawlar hám Qáteler Tahlili</span>
+        <div class="review-filter">
+          <button id="flt-all" class="filter-btn active" onclick="filterReview('all')">Hámmesi</button>
+          <button id="flt-wrong" class="filter-btn" onclick="filterReview('wrong')">Qáteler</button>
+          <button id="flt-correct" class="filter-btn" onclick="filterReview('correct')">Durıslar</button>
+        </div>
+      </div>
+      <div id="review-list-container" class="review-list">
+        <!-- Review Cards -->
+      </div>
+    </main>
+
+  </div>
+
+  <!-- MODAL: TEXT PASSAGE -->
+  <div id="passage-modal" class="modal-overlay" onclick="if(event.target===this) closePassageModal()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="passage-modal-title" class="modal-title">Tekst</h3>
+        <button class="modal-close" onclick="closePassageModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="passage-modal-content" class="passage-full-text"></p>
+      </div>
+      <button class="nav-btn btn-primary" style="margin-top:10px;" onclick="closePassageModal()">Sorawǵa qaytıw</button>
+    </div>
+  </div>
+
+  <!-- MODAL: QUESTION GRID -->
+  <div id="grid-modal" class="modal-overlay" onclick="if(event.target===this) closeGridModal()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Sorawlar dizimi (1 - 50)</h3>
+        <button class="modal-close" onclick="closeGridModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="question-grid-container" class="question-grid">
+          <!-- 50 Cells Generated Dynamically -->
+        </div>
+      </div>
+      <button class="nav-btn btn-secondary" style="margin-top:10px;" onclick="closeGridModal()">Jabıw</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
